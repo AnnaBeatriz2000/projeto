@@ -302,7 +302,7 @@ Os modelos incluem usuários, pets, publicações, comentários, curtidas, adoç
 
 ### Protótipos e lacunas
 
-O README aponta para um [protótipo no Figma](https://www.figma.com/make/1kT8CnOWGkEgfTolfZbFzh/Pet-Social-Login-Page?t=GaJowEEYZSWFmBiV-20&fullscreen=1), mas não há telas exportadas ou especificações de fluxo para comparar com os requisitos. Recomenda-se incluir na documentação os fluxos de cadastro, publicação de pet, solicitação de adoção, conversa e administração, além de registrar inconsistências e decisões aprovadas pela equipe.
+O README aponta para um [protótipo no Figma](https://www.figma.com/make/1kT8CnOWGkEgfTolfZbFzh/Pet-Social-Login-Page?t=GaJowEEYZSWFmBiV-20&fullscreen=1). A documentação textual agora especifica os fluxos de cadastro, publicação de pet, solicitação de adoção, conversa e administração, mas o protótipo visual ainda não cobre nem registra formalmente todos esses estados. Compare telas e fluxos com documentacao/prototipo.md e registre nesta pasta todas as inconsistências encontradas e as decisões aprovadas pela equipe.
 
 ### Organização Django sugerida
 
