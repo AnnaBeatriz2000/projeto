@@ -88,6 +88,55 @@ Administrador -> Painel Django
 ????????????????????????????????????????????????????????????
 ```
 
+## Fluxos detalhados para validação
+
+### Fluxo de cadastro
+1. Visitante abre a tela inicial e escolhe Criar conta.
+2. Informa nome, e-mail, senha e tipo de perfil.
+3. O sistema valida campos, unicidade do e-mail e política de senha.
+4. Em sucesso, cria a sessão e abre o feed; em erro, mantém os dados válidos e mostra mensagens por campo.
+5. Pendências: regras de senha, confirmação de e-mail, recuperação de senha e validação obrigatória para ONG.
+
+### Fluxo de publicação de pet
+1. Tutor/ONG acessa Publicar pet ou Meus pets.
+2. Preenche nome, espécie, raça, idade, porte, descrição, localização e fotos.
+3. Valida tipo, tamanho e quantidade das imagens e campos obrigatórios.
+4. Publica com status Disponível e retorna ao feed ou à lista de meus pets.
+5. Pendências: limite de fotos, localização, campos obrigatórios, publicação em rascunho e moderação prévia.
+
+### Fluxo de solicitação de adoção
+1. Adotante autenticado abre um pet disponível diferente do próprio anúncio.
+2. Confirma a solicitação e envia observações quando houver formulário definido.
+3. Tutor recebe aviso ou mensagem e decide aprovar, recusar ou concluir.
+4. Na aprovação, definir se o pet deixa de aceitar novas solicitações e como as demais são tratadas.
+5. Na conclusão, marcar pet como Adotado e manter ou limitar o histórico da solicitação.
+6. Estados visuais obrigatórios: sem sessão, pet indisponível, duplicidade, erro, sucesso e decisão pendente.
+
+### Fluxo de conversa
+1. Usuário abre uma conversa pelo pet ou perfil.
+2. Lista mensagens, identifica contato e horário e compõe uma resposta.
+3. Em sucesso, atualiza a conversa; em falha, preserva o texto e permite tentar novamente.
+4. Pendências: bloqueio, denúncia, envio de anexos, confirmação de leitura, moderação e atualização em tempo real.
+
+### Fluxo administrativo
+1. Administrador entra no painel separado por autenticação e autorização Django.
+2. Pode consultar usuários, pets, solicitações e denúncias conforme permissões aprovadas.
+3. Pode suspender conteúdo ou conta, alterar status do anúncio e registrar motivo e data da ação.
+4. Pendências: matriz de perfis e permissões, critérios de suspensão, revisão e recursos de reversão.
+
+## Registro de lacunas e decisões
+
+| Tema | Inconsistência ou lacuna | Decisão atual | Status |
+| --- | --- | --- | --- |
+| Protótipo visual | Figma não contém fluxos completos nem telas exportadas | Usar este documento como especificação funcional provisória | Pendente de aprovação |
+| Tipos de usuário | Documento usa ADOTANTE/ONG_DOADOR/ADMIN; código usa adotante/tutor/ong e flags Django | Não alterar o banco até alinhar papéis | Pendente |
+| Idade | Documento usa inteiro em anos; código usa texto | Definir unidade e formato | Pendente |
+| Status de adoção | Documento usa Disponível/Em análise/Adotado; código usa disponível/em-processo/adotado | Definir estados canônicos e transições | Pendente |
+| Solicitações | Documento usa solicitação Pendente/Aprovada/Rejeitada; código usa solicitada/aprovada/concluída/recusada | Aprovar nomenclatura e estados finais | Pendente |
+| Recuperação de senha | A interface indica o recurso, mas não está configurado | Não apresentá-lo como disponível | Confirmado no MVP |
+| Moderação | Modelo/tabela foi identificado no documento, mas sem interface detalhada | Revisar permissões e fluxo administrativo | Pendente |
+| Exportação visual | Não há imagens dos protótipos além da captura funcional do login | Exportar desktop e celular após aprovação | Pendente |
+
 ## Crit?rios visuais e pend?ncias
 
 - Conferir todos os fluxos com o Figma e manter consist?ncia entre desktop e celular.
